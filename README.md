@@ -93,8 +93,3 @@ Email: mahmoud.backend.laravel@gmail.com
 
 GitHub: https://github.com/MahmoudEbrahimmm/portfolio
 
-License
-
-This portfolio project is open for viewing and inspiration purposes.
-All rights reserved © Mahmoud Ebrahim.
-Reproduction, distribution, or modification of design or content without permission is not allowed.
