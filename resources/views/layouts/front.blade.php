@@ -5,24 +5,24 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
-
+    <!-- Meta Description -->
     <meta name="description"
-        content="بورتفوليو محمود إبراهيم - مطور باك إند PHP & Laravel. استعرض مشاريعي ومهاراتي وخبراتي العملية.">
+        content="Mahmoud Ebrahim Portfolio - PHP & Laravel Back-End Developer. Explore my projects, skills, and professional experience.">
     <meta name="author" content="Mahmoud Ebrahim">
 
-
+    <!-- Open Graph -->
     <meta property="og:site_name" content="Mahmoud Ebrahim Portfolio" />
     <meta property="og:site" content="https://mahmoudebrahim.dev" />
-    <meta property="og:title" content="بورتفوليو محمود إبراهيم | Backend Developer" />
+    <meta property="og:title" content="Mahmoud Ebrahim | Backend Developer" />
     <meta property="og:description"
-        content="أنا محمود إبراهيم، مطور باك إند متخصص في PHP & Laravel. عندي خبرة عملية من مشاريع فعلية، وده موقعي الشخصي لاستعراض أعمالي." />
+        content="I'm Mahmoud Ebrahim, a Back-End Developer specialized in PHP & Laravel. This is my personal website showcasing my work and experience." />
     <meta property="og:image" content="https://mahmoudebrahim.dev/images/preview.png" />
     <meta property="og:url" content="https://mahmoudebrahim.dev" />
 
-    <meta name="twitter:title" content="بورتفوليو محمود إبراهيم | Backend Developer">
-    <meta name="twitter:description" content="محمود إبراهيم - مطور باك إند PHP & Laravel. تصفح مشاريعي ومهاراتي هنا.">
+    <!-- Twitter -->
+    <meta name="twitter:title" content="Mahmoud Ebrahim | Backend Developer">
+    <meta name="twitter:description" content="Mahmoud Ebrahim - PHP & Laravel Back-End Developer. Explore my projects and skills here.">
     <meta name="twitter:image" content="https://mahmoudebrahim.dev/images/preview.png">
-
 
     <title>Mahmoud-Ebrahim</title>
 
@@ -43,7 +43,10 @@
     <nav class="navbar navbar-expand-lg fixed-top navbar-dark bg-dark">
         <div class="container">
             <!-- Brand -->
-            <h6 class="nav-link text-white">Mahmoud-Ebrahim</h6>
+    <li class="nav-item">
+         <a class="nav-link page-scroll" href="#about">Mahmoud-Ebrahim</a>
+      </li>
+    
 
             <!-- Toggler -->
             <button class="navbar-toggler p-0 border-0" type="button" data-toggle="offcanvas">
@@ -58,7 +61,7 @@
                     @if (Auth::check() && Auth::user()->role == 'admin')
                         <li class="nav-item">
                             <a class="nav-link page-scroll" href="{{ route('dashboard.index') }}">
-                                لوحة التحكم <span class="sr-only">(current)</span>
+                                Dashboard <span class="sr-only">(current)</span>
                             </a>
                         </li>
                     @endif
@@ -69,34 +72,34 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link page-scroll" href="#header">الرئيسية</a>
+                        <a class="nav-link page-scroll" href="#header">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link page-scroll" href="#about">نبذة عني</a>
+                        <a class="nav-link page-scroll" href="#about">About</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link page-scroll" href="#tools">المهارات</a>
+                        <a class="nav-link page-scroll" href="#tools">Skills</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link page-scroll" href="#projects">المشاريع</a>
+                        <a class="nav-link page-scroll" href="#projects">Projects</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link page-scroll" href="#contact">تواصل</a>
+                        <a class="nav-link page-scroll" href="#contact">Contact</a>
                     </li>
 
                     <!-- Authentication Dropdown -->
                     <li class="nav-item dropdown mx-2">
                         <a class="nav-link dropdown-toggle" href="#" id="dropdown01" data-toggle="dropdown"
-                            aria-haspopup="true" aria-expanded="false">التسجيل</a>
+                            aria-haspopup="true" aria-expanded="false">Account</a>
                         <div class="dropdown-menu" aria-labelledby="dropdown01">
-                            <a class="dropdown-item page-scroll" href="{{ route('login') }}">تسجيل الدخول</a>
+                            <a class="dropdown-item page-scroll" href="{{ route('login') }}">Login</a>
                             <div class="dropdown-divider"></div>
-                            <a class="dropdown-item page-scroll" href="{{ route('register') }}">انشاء الحساب</a>
+                            <a class="dropdown-item page-scroll" href="{{ route('register') }}">Register</a>
                             <div class="dropdown-divider"></div>
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
                                 <button type="submit" class="dropdown-item page-scroll">
-                                    <i class="fas fa-sign-out-alt me-2"></i> تسجيل الخروج
+                                    <i class="fas fa-sign-out-alt me-2"></i> Logout
                                 </button>
                             </form>
                         </div>
@@ -126,73 +129,47 @@
     <!-- Main Content -->
     @yield('content')
 
-    <!-- Footer -->
-    <footer class="footer bg-gray">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="social-container">
-
-                        <span class="fa-stack">
-                            <a href="https://www.facebook.com/mahmoud.ebrahim.563549" target="_blank">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-facebook-f fa-stack-1x"></i>
-                            </a>
-                        </span>
-
-
-                        <span class="fa-stack">
-                            <a href="https://www.linkedin.com/in/mahmoud-ebrahim-347057277" target="_blank">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-linkedin-in fa-stack-1x"></i>
-                            </a>
-                        </span>
-
-
-                        <span class="fa-stack">
-                            <a href="https://wa.me/201004976135" target="_blank">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-whatsapp fa-stack-1x"></i>
-                            </a>
-                        </span>
-
-
-                        <span class="fa-stack">
-                            <a href="https://github.com/MahmoudEbrahimmm" target="_blank">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-github fa-stack-1x"></i>
-                            </a>
-                        </span>
-
-
-                    </div> <!-- end of social-container -->
-                </div> <!-- end of col -->
-            </div> <!-- end of row -->
-        </div> <!-- end of container -->
+ <!-- Footer -->
+    <footer class="footer">
+        <div class="social-container">
+            <span class="fa-stack">
+                <a href="https://www.facebook.com/mahmoud.ebrahim.563549" target="_blank">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fab fa-facebook-f fa-stack-1x text-white"></i>
+                </a>
+            </span>
+            <span class="fa-stack">
+                <a href="https://www.linkedin.com/in/mahmoud-ebrahim-347057277" target="_blank">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fab fa-linkedin-in fa-stack-1x text-white"></i>
+                </a>
+            </span>
+            <span class="fa-stack">
+                <a href="https://wa.me/201004976135" target="_blank">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fab fa-whatsapp fa-stack-1x text-white"></i>
+                </a>
+            </span>
+            <span class="fa-stack">
+                <a href="https://github.com/MahmoudEbrahimmm" target="_blank">
+                    <i class="fas fa-circle fa-stack-2x"></i>
+                    <i class="fab fa-github fa-stack-1x text-white"></i>
+                </a>
+            </span>
+        </div>
+        <p class="mb-0">Follow me for more updates and Laravel projects</p>
     </footer>
-    <!-- end of footer -->
 
     <!-- Copyright -->
-    <div class="copyright bg-gray">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12 text-center">
-                    <p class="p-small">
-                        &copy; <a class="no-line" href="#your-link">Mahmoud-Ebrahim</a>
-                    </p>
-                </div>
-            </div>
-        </div>
+    <div class="copyright">
+        <p class="mb-0">&copy; 2025 <a href="#">Mahmoud-Ebrahim</a> | All Rights Reserved</p>
     </div>
-    <!-- end of copyright -->
 
+    
     <!-- Scripts -->
     <script src="{{ asset('front/js/jquery.min.js') }}"></script>
     <script src="{{ asset('front/js/bootstrap.min.js') }}"></script>
     <script src="{{ asset('front/js/jquery.easing.min.js') }}"></script>
     <script src="{{ asset('front/js/scripts.js') }}"></script>
-
-
 </body>
-
 </html>
