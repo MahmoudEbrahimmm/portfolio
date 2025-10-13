@@ -6,8 +6,13 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('/',[HomeController::class,'index'])->name('home');
+
 Route::get('/notifications/read/{id}', [NotificationController::class, 'read'])
     ->name('notifications.read');
+
+Route::get('projects/view/all',[HomeController::class,'projects'])->name('all');
+
+
 
 
 require __DIR__.'/auth.php';

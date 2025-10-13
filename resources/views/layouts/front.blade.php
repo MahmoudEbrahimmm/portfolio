@@ -86,6 +86,9 @@
                     <li class="nav-item">
                         <a class="nav-link page-scroll" href="#contact">Contact</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link page-scroll" href="{{ route('all') }}">ALL</a>
+                    </li>
 
                     <!-- Authentication Dropdown -->
                     <li class="nav-item dropdown mx-2">
