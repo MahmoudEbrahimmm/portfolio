@@ -1,24 +1,56 @@
-<div class="col-12 col-md-4 mb-4">
-    <div class="text-box d-inline-block w-100 px-4 py-3 rounded-3 shadow-sm text-center hover-box">
-        <h4 class="mb-0 fw-semibold text-dark">{{ $tool->name }}</h4>
+@php
+    $name = strtolower(trim($tool->name));
+    $icon = 'fas fa-code text-primary';
+    $tag = 'Skill';
+
+    if (str_contains($name, 'laravel')) {
+        $icon = 'fab fa-laravel text-danger';
+        $tag = 'Framework';
+    } elseif (str_contains($name, 'php')) {
+        $icon = 'fab fa-php text-primary';
+        $tag = 'Core Language';
+    } elseif (str_contains($name, 'mysql')) {
+        $icon = 'fas fa-database text-info';
+        $tag = 'Database';
+    } elseif (str_contains($name, 'script') || str_contains($name, 'js')) {
+        $icon = 'fab fa-js text-warning';
+        $tag = 'Frontend';
+    } elseif (str_contains($name, 'html')) {
+        $icon = 'fab fa-html5 text-danger';
+        $tag = 'Markup';
+    } elseif (str_contains($name, 'css')) {
+        $icon = 'fab fa-css3-alt text-primary';
+        $tag = 'Styling';
+    } elseif (str_contains($name, 'bootstrap')) {
+        $icon = 'fab fa-bootstrap text-purple';
+        $tag = 'UI Framework';
+    } elseif (str_contains($name, 'git')) {
+        $icon = 'fab fa-git-alt text-orange';
+        $tag = 'Version Control';
+    } elseif (str_contains($name, 'api')) {
+        $icon = 'fas fa-network-wired text-success';
+        $tag = 'Integration';
+    } elseif (str_contains($name, 'oop')) {
+        $icon = 'fas fa-cubes text-info';
+        $tag = 'Architecture';
+    } elseif (str_contains($name, 'mvc')) {
+        $icon = 'fas fa-sitemap text-warning';
+        $tag = 'Design Pattern';
+    } elseif (str_contains($name, 'crud')) {
+        $icon = 'fas fa-tasks text-success';
+        $tag = 'Core Feature';
+    }
+@endphp
+
+<div class="col-6 col-md-4 col-lg-3 mb-3">
+    <div class="skill-card">
+        <div class="skill-card-icon">
+            <i class="{{ $icon }} fa-2x"></i>
+        </div>
+        <div class="skill-card-content">
+            <h5 class="skill-name mb-1">{{ $tool->name }}</h5>
+            <span class="skill-category-pill">{{ $tag }}</span>
+        </div>
+        <div class="skill-card-glow"></div>
     </div>
 </div>
-
-<style>
-    .text-box {
-        background: #ffffff;
-        border: 1px solid #e0e0e0;
-        transition: all 0.3s ease-in-out;
-    }
-
-    .hover-box:hover {
-        background: linear-gradient(135deg, #007bff, #00c6ff);
-        color: #fff !important;
-        transform: translateY(-5px);
-        box-shadow: 0 8px 20px rgba(0, 123, 255, 0.3);
-    }
-
-    .hover-box:hover h4 {
-        color: #fff !important;
-    }
-</style>

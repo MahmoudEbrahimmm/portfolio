@@ -16,12 +16,13 @@ class CheckAdmin
      */
     public function handle(Request $request, Closure $next)
     {
-        if(Auth::user() && Auth::user()->role == "admin"){
-            return $next($request);
-        }elseif(Auth::user() && Auth::user()->role == "staff"){
-            return redirect()->route('dashboard');
-        }else{
-            return redirect()->route('home');
+        if (Auth::check()) {
+            if (Auth::user()->role === "admin") {
+                return $next($request);
+            }
+            return redirect()->route('home')->with('error', 'ليس لديك صلاحية الوصول إلى لوحة التحكم.');
         }
+
+        return redirect()->route('login')->with('error', 'يرجى تسجيل الدخول بحساب مسؤول (Admin) للوصول إلى لوحة التحكم.');
     }
 }

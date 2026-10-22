@@ -8,6 +8,8 @@ use App\Http\Controllers\Dashboard\ToolsController;
 use App\Http\Controllers\Dashboard\UsersController;
 use Illuminate\Support\Facades\Route;
 
+Route::redirect('/dashboard', '/index');
+
 Route::middleware(['checkAdmin'])
 ->as('dashboard.')
 ->group(function () {
@@ -16,6 +18,6 @@ Route::middleware(['checkAdmin'])
 
     Route::resource('projects', ProjectsController::class);
     Route::resource('tools', ToolsController::class);
-    Route::resource('contacts', ContactController::class);
+    Route::resource('contacts', ContactController::class)->except(['store']);
     Route::resource('users', UsersController::class);
 });

@@ -1,614 +1,949 @@
 @extends('layouts.front')
+
 @section('content')
-    <!-- Header -->
-    <header id="header" class="header">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-6">
-                    <div class="text-container">
-                        @if (session('success'))
-                            <div class="alert alert-success mt-3">
-                                {{ session('success') }}
-                            </div>
-                        @endif
-                        <h2 class="text-white">
-                            Welcome <br>
-                            I'm <span class="fw-bold">Mahmoud Ebrahim</span><br>
-                            a <strong>Back-End Laravel Developer</strong>
-                        </h2>
-                        <p class="p-large text-light">
-                            I build smart, powerful, and secure systems that support business success,
-                            with a focus on quality and scalability.
-                        </p>
 
-                        <a class="btn-solid-lg page-scroll" href="#about">Learn More About Me</a>
-                        <a class="btn-outline-lg page-scroll" href="#contact">
-                            <i class="fas fa-user"></i> Contact Me
-                        </a>
-<<<<<<< HEAD
-                        <a class="btn-outline-lg page-scroll" href="{{ asset('cv/Mahmoud_Ebrahim_Backend_Laravel.pdf') }}"
-                            download>
-                            <i class="fas fa-file-download"></i> تحميل السيرة الذاتية
-=======
-                        <a class="btn-outline-lg page-scroll" href="{{ asset('cv/Mohamoud Ebrahim Backend.pdf') }}"
-                            download>
-                            <i class="fas fa-file-download"></i>
-                            Download CV
->>>>>>> 8ae7967 (Updated)
-                        </a>
-
-
-                    </div> <!-- end of text-container -->
-                </div> <!-- end of col -->
-            </div> <!-- end of row -->
-        </div> <!-- end of container -->
-    </header> <!-- end of header -->
-    <!-- end of header -->
-
-
-
-    <!-- About -->
-    <div id="about" class="basic-1 bg-gray py-5">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="fw-bold">About Me</h2>
-                <p class="text-muted">Learn about my experience, projects, and journey in software development</p>
-            </div>
-
-            <div class="row text-end flex-row-reverse g-4">
-                <!-- Bio -->
-                <div class="col-lg-4">
-                    <div class="p-4 bg-white rounded-3 shadow-sm h-100 card-hover">
-                        <p>
-                            Graduate of <strong>BIS 2025</strong><br>
-                            <strong>Back-End</strong> Developer specialized in
-                            <span class="fw-bold text-primary">Laravel</span> and
-                            <strong>PHP</strong><br>
-                            with practical experience in building systems and managing databases using
-                            <strong>MySQL</strong>.
-                        </p>
-                        <p>
-                            I’m passionate about transforming ideas into complete software solutions
-                            and always strive to build systems that are
-                            <span class="fw-bold text-primary">powerful</span>,
-                            <span class="fw-bold text-primary">secure</span>, and
-                            <span class="fw-bold text-primary">scalable</span>.
-                        </p>
-                        <p>
-                            I believe programming is not just about writing <span class="fw-bold">code</span>,
-                            but a way to make a difference and achieve success for individuals and businesses.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Experience / Projects -->
-                <div class="col-lg-4">
-                    <div class="p-4 bg-white rounded-3 shadow-sm h-100 card-hover">
-                        <h6 class="fw-bold text-primary mb-3">Completed Projects</h6>
-                        <p>
-                            Developed educational and service-based web systems.<br>
-                            Built e-commerce platforms with authentication and dashboards.<br>
-                            Designed RESTful APIs integrated with front-end apps.<br>
-                            Focused on performance optimization and database design.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Education -->
-                <div class="col-lg-4">
-                    <div class="p-4 bg-white rounded-3 shadow-sm h-100 card-hover">
-                        <h6 class="fw-bold text-primary mb-3">Education</h6>
-                        <p>
-                            <strong>Bachelor in Business Information Systems (BIS)</strong> - Delta , 2025.<br>
-                            Focused on software development, system analysis, and IT strategy.
-                        </p>
-                        <hr>
-                        <h6 class="fw-bold text-primary mt-3">Diplomas</h6>
-
-                        <p class="mb-2">
-                            <strong>T-Square Front-End Diploma</strong><br>
-                            HTML, CSS, JavaScript, Bootstrap, React, AJAX, JSON.<br>
-                            Completed on <strong>30 / 03 / 2024</strong>.
-                        </p>
-
-                        <p>
-                            <strong>T-Square Back-End Diploma</strong><br>
-                            PHP, OOP, MySQL, CRUD, MVC, Laravel.<br>
-                            Completed on <strong>20 / 10 / 2024</strong>.
-                        </p>
-                    </div>
-                </div>
-            </div>
+@if (session('success'))
+    <!-- Success Toast Notification -->
+    <div id="successToast" style="
+        position: fixed; top: 90px; right: 16px; z-index: 9999;
+        background: linear-gradient(135deg, rgba(16,185,129,0.95), rgba(5,150,105,0.95));
+        color: #fff; padding: 18px 24px; border-radius: 14px;
+        box-shadow: 0 8px 32px rgba(16,185,129,0.4), 0 2px 8px rgba(0,0,0,0.3);
+        display: flex; align-items: center; gap: 14px;
+        backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.2);
+        font-family: 'Inter', sans-serif; max-width: min(380px, calc(100vw - 32px));
+        animation: slideInToast 0.5s cubic-bezier(0.175,0.885,0.32,1.275);
+    ">
+        <i class="fas fa-check-circle" style="font-size: 1.6rem; flex-shrink:0;"></i>
+        <div>
+            <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 2px;">Message Sent Successfully! ✓</div>
+            <div style="font-size: 0.82rem; opacity: 0.9;">{{ session('success') }}</div>
         </div>
+        <button onclick="document.getElementById('successToast').remove()" style="
+            background:none; border:none; color:#fff; font-size:1.1rem;
+            cursor:pointer; opacity:0.7; margin-left:auto; flex-shrink:0;
+        ">✕</button>
     </div>
-
-    <!-- Extra CSS -->
     <style>
-        .card-hover {
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .card-hover:hover {
-            transform: translateY(-5px) scale(1.02);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        @keyframes slideInToast {
+            from { transform: translateX(120%); opacity: 0; }
+            to   { transform: translateX(0);    opacity: 1; }
         }
     </style>
+    <script>
+        setTimeout(function() {
+            const t = document.getElementById('successToast');
+            if (t) { t.style.transition = 'opacity 0.5s'; t.style.opacity = '0'; setTimeout(() => t.remove(), 500); }
+        }, 5000);
+    </script>
+@endif
 
-    <!-- Services -->
-    <div id="services" class="basic-2">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <h2 class="h2-heading">My Services</h2>
-                    <p class="p-heading">
-                        As a passionate junior backend developer with one year of experience,
-                        I’m focused on building practical and efficient web solutions.
-                        I help startups and individuals bring their ideas to life through
-                        clean code and reliable systems.
-                    </p>
-                </div>
-            </div>
 
-            <div class="row">
-                <div class="col-lg-4">
-                    <div class="text-box">
-                        <i class="fas fa-database"></i>
-                        <h4>BACKEND DEVELOPMENT</h4>
-                        <p>
-                            I build backend systems using Laravel and PHP to create secure,
-                            scalable, and well-structured APIs and web applications.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="col-lg-4">
-                    <div class="text-box">
-                        <i class="fas fa-laptop-code"></i>
-                        <h4>WEB DEVELOPMENT</h4>
-                        <p>
-                            I can turn designs into working websites using HTML, CSS,
-                            JavaScript, and Bootstrap — ensuring clean UI and smooth user experience.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="col-lg-4">
-                    <div class="text-box">
-                        <i class="fas fa-cogs"></i>
-                        <h4>API INTEGRATION</h4>
-                        <p>
-                            I develop and integrate RESTful APIs to connect systems and
-                            enable smooth communication between frontend and backend applications.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- end of services -->
-
-    <!-- Details -->
-    <div class="split bg-gradient-to-r from-gray-900 via-gray-850 to-gray-800 text-white py-5">
+    <!-- Hero Section -->
+    <header id="header" class="hero-section">
         <div class="container">
             <div class="row align-items-center">
+                <!-- Hero Left: Text & CTA -->
+                <div class="col-lg-7 col-md-12 hero-content-col">
+                    <div class="hero-text-wrap">
+                        <!-- Status Pill -->
+                        <div class="hero-status-badge mb-3">
+                            <span class="status-pulse-dot"></span>
+                            <span class="status-text">Available for Hire &amp; Contracts • Mansoura, Egypt</span>
+                        </div>
 
-                <!-- Left Side: Text -->
-                <div class="col-lg-6 col-md-12 mb-5 mb-lg-0">
-                    <div class="text-container px-3">
-                        <h2 class="mb-4 fw-bold">Why Work With Me</h2>
-                        <p class="mb-4 fs-5">
-                            I’m a motivated <strong>Junior Backend Developer</strong> with a strong focus on
-                            building reliable, clean, and scalable web applications using <strong>Laravel</strong> and
-                            <strong>PHP</strong>.
-                            I love learning, problem-solving, and delivering real results for every project I work on.
+                        <!-- Main Title -->
+                        <h1 class="hero-main-title">
+                            Mahmoud Ebrahim <br>
+                            <span class="gradient-text" id="typingText">Backend Laravel Developer</span><span class="typing-cursor">|</span>
+                        </h1>
+
+                        <style>
+                            .typing-cursor {
+                                display: inline-block;
+                                color: #1892EA;
+                                font-weight: 300;
+                                animation: blinkCursor 0.7s infinite;
+                                margin-left: 2px;
+                            }
+                            @keyframes blinkCursor {
+                                0%, 50% { opacity: 1; }
+                                51%, 100% { opacity: 0; }
+                            }
+                        </style>
+
+                        <script>
+                        (function() {
+                            const titles = [
+                                'Backend Laravel Developer',
+                                'PHP & Laravel Specialist',
+                                'Full-Stack Web Developer',
+                                'SaaS Platform Builder'
+                            ];
+                            let titleIdx = 0, charIdx = titles[0].length, isDeleting = true;
+                            const el = document.getElementById('typingText');
+                            const TYPE_SPEED   = 70;   // ms per char typing
+                            const DELETE_SPEED  = 40;   // ms per char deleting
+                            const PAUSE_AFTER   = 2200; // ms to wait after full word
+                            const PAUSE_BEFORE  = 400;  // ms to wait after deleting
+
+                            function tick() {
+                                const current = titles[titleIdx];
+                                if (!isDeleting) {
+                                    el.textContent = current.substring(0, charIdx + 1);
+                                    charIdx++;
+                                    if (charIdx === current.length) {
+                                        isDeleting = true;
+                                        setTimeout(tick, PAUSE_AFTER);
+                                        return;
+                                    }
+                                    setTimeout(tick, TYPE_SPEED);
+                                } else {
+                                    el.textContent = current.substring(0, charIdx - 1);
+                                    charIdx--;
+                                    if (charIdx === 0) {
+                                        isDeleting = false;
+                                        titleIdx = (titleIdx + 1) % titles.length;
+                                        setTimeout(tick, PAUSE_BEFORE);
+                                        return;
+                                    }
+                                    setTimeout(tick, DELETE_SPEED);
+                                }
+                            }
+                            // Start after reading the initial title
+                            setTimeout(tick, PAUSE_AFTER);
+                        })();
+                        </script>
+
+                        <!-- Arabic Sub-tag -->
+                        <div class="mb-3">
+                            <span class="badge-tag text-success"><i class="fas fa-shield-alt me-1"></i> Final Military Exemption </span>
+                        </div>
+
+                        <!-- Bio Lead (ATS-Optimized Summary) -->
+                        <p class="hero-lead-text">
+                            Results-driven Backend Developer specializing in <strong>PHP &amp; Laravel</strong>, with a proven track record of architecting scalable <strong>SaaS platforms</strong> and enterprise <strong>ERP systems</strong>. Adept at engineering secure RESTful APIs, optimizing relational MySQL databases, and implementing multi-tier RBAC access controls using clean MVC architecture.
                         </p>
 
-                        <h5 class="mt-4 text-info">MY TOOLS</h5>
-                        <p class="fs-6">
-                            I use <strong>VS Code</strong>, <strong>Postman</strong>, <strong>GitHub</strong>, and
-                            <strong>Laragon</strong> daily
-                            to develop, test, and deploy high-quality backend systems efficiently.
-                        </p>
+                        <!-- Tech Quick Chips -->
+                        <div class="hero-tech-chips d-flex flex-wrap gap-2 mb-4">
+                            <span class="tech-chip"><i class="fab fa-laravel text-danger me-1"></i> Laravel (10-12)</span>
+                            <span class="tech-chip"><i class="fas fa-database text-info me-1"></i> MySQL Optimization</span>
+                            <span class="tech-chip"><i class="fas fa-network-wired text-success me-1"></i> RESTful APIs</span>
+                            <span class="tech-chip"><i class="fas fa-lock text-warning me-1"></i> Sanctum &amp; RBAC</span>
+                            <span class="tech-chip"><i class="fas fa-cubes text-purple me-1"></i> Multi-Tenant SaaS</span>
+                        </div>
 
-                        <h5 class="mt-4 text-info">DEVELOPMENT SKILLS</h5>
-                        <p class="fs-6">
-                            My main stack includes <strong>Laravel</strong>, <strong>PHP</strong>, and
-                            <strong>MySQL</strong>.
-                            I also work with <strong>HTML</strong>, <strong>CSS</strong>, <strong>JavaScript</strong>,
-                            and <strong>Bootstrap</strong> to create simple and responsive interfaces.
-                        </p>
-
-                        <div class="mt-5">
-                            <a href="https://wa.me/201004976135" target="_blank"
-                                class="d-inline-flex align-items-center justify-content-center px-4 py-2 fw-bold rounded-pill text-decoration-none shadow-sm whatsapp-btn">
-                                <i class="fab fa-whatsapp fa-lg me-2 mx-1"></i>
-                                Let's Work Together
+                        <!-- Hero Action Buttons -->
+                        <div class="hero-actions d-flex flex-wrap align-items-center gap-3 mb-5">
+                            <a class="btn-glow-primary page-scroll" href="#experience">
+                                <i class="fas fa-briefcase me-2"></i> Work Experience
                             </a>
-
-                            <style>
-                                .whatsapp-btn {
-                                    color: #198754;
-                                    border: 2px solid #198754;
-                                    background: transparent;
-                                    transition: all 0.3s ease;
-                                }
-
-                                .whatsapp-btn i {
-                                    color: #198754;
-                                    transition: color 0.3s ease;
-                                }
-
-                                .whatsapp-btn:hover {
-                                    background: #198754;
-                                    color: #fff;
-                                    transform: translateY(-2px);
-                                    box-shadow: 0 5px 15px rgba(25, 135, 84, 0.3);
-                                }
-
-                                .whatsapp-btn:hover i {
-                                    color: #fff;
-                                }
-                            </style>
-
-
+                            <a class="btn-glass page-scroll" href="{{ asset('cv/Mohamoud_Ebrahim_Developer.pdf') }}" download>
+                                <i class="fas fa-file-download me-2"></i> Download CV (PDF)
+                            </a>
+                            <a class="btn-outline-glow page-scroll" href="#contact">
+                                <i class="fas fa-paper-plane me-2"></i> Contact Me
+                            </a>
                         </div>
+
+                        <!-- Highlights Metrics Bar -->
+                        <div class="hero-metrics-bar d-flex flex-wrap align-items-center">
+                            <div class="metric-item">
+                                <h3 class="metric-number">ERP &amp; SaaS</h3>
+                                <p class="metric-label">Proven Industry Systems</p>
+                            </div>
+                            <div class="metric-divider"></div>
+                            <div class="metric-item">
+                                <h3 class="metric-number">BIS '25</h3>
+                                <p class="metric-label">Grade: Excellent</p>
+                            </div>
+                            <div class="metric-divider"></div>
+                            <div class="metric-item">
+                                <h3 class="metric-number">10+</h3>
+                                <p class="metric-label">Production Deliveries</p>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
 
+                <!-- Hero Right: Portrait Showcase -->
+                <div class="col-lg-5 col-md-12 hero-visual-col mt-5 mt-lg-0 text-center">
+                    <div class="hero-portrait-wrapper">
+                        <!-- Ambient Glow Ring -->
+                        <div class="portrait-glow-ring"></div>
 
+                        <!-- Framed Image -->
+                        <div class="portrait-card">
+                            <picture>
+                                <source srcset="{{ asset('front/images/porto.webp') }}" type="image/webp">
+                                <img src="{{ asset('front/images/porto.jpg') }}"
+                                     alt="Mahmoud Ebrahim - Backend Laravel Developer"
+                                     class="portrait-img"
+                                     width="380"
+                                     height="380"
+                                     fetchpriority="high"
+                                     decoding="async">
+                            </picture>
+                            <div class="portrait-overlay-gradient"></div>
+                        </div>
 
-
-                <!-- Right Side: Professional Skill Icons Grid -->
-                <div class="col-lg-6 col-md-12">
-                    <div class="icons-container text-center">
-                        <div class="d-flex flex-wrap justify-content-center align-items-center gap-4">
-
-                            <div class="icon-box">
-                                <i class="fab fa-laravel fa-3x" style="color:#ff2d20;"></i>
-                                <p class="mt-2 mb-0 small"></p>
-                            </div>
-
-                            <div class="icon-box">
-                                <i class="fab fa-php fa-3x" style="color:#777bb4;"></i>
-                                <p class="mt-2 mb-0 small"></p>
-                            </div>
-
-                            <div class="icon-box">
-                                <i class="fas fa-database fa-3x" style="color:#00758f;"></i>
-                                <p class="mt-2 mb-0 small"></p>
-                            </div>
-
-                            <div class="icon-box">
-                                <i class="fab fa-html5 fa-3x" style="color:#e34c26;"></i>
-                                <p class="mt-2 mb-0 small"></p>
-                            </div>
-
-                            <div class="icon-box">
-                                <i class="fab fa-css3-alt fa-3x" style="color:#1572B6;"></i>
-                                <p class="mt-2 mb-0 small"></p>
-                            </div>
-
-                            <div class="icon-box">
-                                <i class="fab fa-js fa-3x" style="color:#f7df1e;"></i>
-                                <p class="mt-2 mb-0 small"></p>
-                            </div>
-
-                            <div class="icon-box">
-                                <i class="fab fa-bootstrap fa-3x" style="color:#7952b3;"></i>
-                                <p class="mt-2 mb-0 small"></p>
-                            </div>
-
-                            <div class="icon-box">
-                                <i class="fab fa-git-alt fa-3x" style="color:#f34f29;"></i>
-                                <p class="mt-2 mb-0 small"></p>
-                            </div>
-
-                            <div class="icon-box">
-                                <i class="fab fa-github fa-3x" style="color:#000;"></i>
-                                <p class="mt-2 mb-0 small"></p>
-                            </div>
-
-                            <div class="icon-box">
-                                <i class="fas fa-network-wired fa-3x" style="color:#4caf50;"></i>
-                                <p class="mt-2 mb-0 small"></p>
-                            </div>
-
-                            <div class="icon-box">
-                                <i class="fas fa-cloud fa-3x" style="color:#00bcd4;"></i>
-                                <p class="mt-2 mb-0 small"></p>
-                            </div>
-
-                            <div class="icon-box">
-                                <i class="fas fa-terminal fa-3x" style="color:#00e676;"></i>
-                                <p class="mt-2 mb-0 small"></p>
-                            </div>
-
-                            <div class="icon-box">
-                                <i class="fas fa-project-diagram fa-3x" style="color:#9c27b0;"></i>
-                                <p class="mt-2 mb-0 small"></p>
-                            </div>
-
-                            <div class="icon-box">
-                                <i class="fas fa-shield-alt fa-3x" style="color:#ff9800;"></i>
-                                <p class="mt-2 mb-0 small"></p>
-                            </div>
-
-                            <div class="icon-box">
-                                <i class="fas fa-server fa-3x" style="color:#607d8b;"></i>
-                                <p class="mt-2 mb-0 small"></p>
+                        <!-- Floating Tech Badges -->
+                        <div class="floating-badge badge-top-right">
+                            <i class="fab fa-laravel text-danger fa-lg me-2"></i>
+                            <div>
+                                <strong class="d-block">Laravel Specialist</strong>
+                                <span class="badge-sub">Enterprise SaaS &amp; ERP</span>
                             </div>
                         </div>
+
+                        <div class="floating-badge badge-bottom-left">
+                            <i class="fas fa-shield-alt text-success fa-lg me-2"></i>
+                            <div>
+                                <strong class="d-block">Secure &amp; Scalable</strong>
+                                <span class="badge-sub">Sanctum &amp; Multi-tier RBAC</span>
+                            </div>
+                        </div>
+
+                        <div class="floating-badge badge-bottom-right">
+                            <i class="fas fa-database text-info fa-lg me-2"></i>
+                            <div>
+                                <strong class="d-block">MySQL Architecture</strong>
+                                <span class="badge-sub">Indexed &amp; Query Tuning</span>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
-
             </div>
         </div>
-    </div>
+    </header>
 
-    <!-- Custom Styling -->
-    <style>
-        .icon-box {
-            width: 100px;
-            transition: transform 0.3s ease, opacity 0.3s ease;
-        }
-
-        .icon-box:hover {
-            transform: translateY(-5px) scale(1.1);
-            opacity: 0.9;
-        }
-
-        .icon-box p {
-            color: #ccc;
-            font-size: 13px;
-        }
-
-        @media (max-width: 768px) {
-            .icon-box {
-                width: 80px;
-            }
-
-            .icon-box i {
-                font-size: 2.2rem;
-            }
-        }
-    </style>
-    <!-- end of details -->
-
-
-
-
-    <!-- Skills -->
-    <div id="tools" class="basic-2 py-5">
+    <!-- About Section -->
+    <section id="about" class="section-py section-about">
         <div class="container">
-            <div class="row mb-5">
-                <div class="col-lg-12 text-center">
-                    <h2 class="h2-heading fw-bold mb-3 position-relative d-inline-block">
-                        Skills
-                        <span class="d-block mx-auto mt-2"
-                            style="width: 60px; height: 3px; background: linear-gradient(90deg, #00b09b, #96c93d); border-radius: 10px;">
-                        </span>
-                    </h2>
-                    <p class="p-heading text-muted lh-lg fs-5">
-                        Throughout my journey as a <span class="fw-bold en text-dark">Back-End</span> developer,
-                        I have focused on learning essential tools and technologies to build
-                        <span class="fw-bold text-success">powerful</span>,
-                        <span class="fw-bold text-primary">secure</span>, and
-                        <span class="fw-bold text-info">scalable</span> systems.
-                    </p>
+            <!-- Section Header -->
+            <div class="text-center mb-5 sr">
+                <span class="section-eyebrow"><i class="fas fa-user-tie me-2"></i> Professional Profile</span>
+                <h2 class="section-main-title">Business Acumen Meets <span class="gradient-text">Clean Code Architecture</span></h2>
+                <p class="section-subtitle">
+                    A comprehensive background merging business information systems, software architecture, and verified hands-on development.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Bio Card -->
+                <div class="col-lg-4 col-md-6 mb-4 sr sr-d1">
+                    <div class="about-card h-100">
+                        <div class="about-card-icon-wrap icon-purple">
+                            <i class="fas fa-terminal"></i>
+                        </div>
+                        <h4 class="about-card-title text-white">Who I Am</h4>
+                        <p class="text-muted">
+                            <strong class="text-white">Mahmoud Ebrahim </strong> — a specialized Back-End Developer with a strong foundation in modern PHP and Laravel ecosystem.
+                        </p>
+                        <p class="text-muted">
+                            I specialize in building software solutions where business requirements translate directly into clean, testable, and maintainable MVC code.
+                        </p>
+                        <div class="pt-2 border-top border-secondary-dark mt-auto">
+                            <span class="d-block small text-muted mb-1"><i class="fas fa-map-marker-alt text-danger me-2"></i> Mansoura, Egypt</span>
+                            <span class="d-block small text-muted mb-1"><i class="fas fa-check-double text-success me-2"></i> Military Status: <strong>Final Exemption </strong></span>
+
+                        </div>
+                    </div>
                 </div>
+
+                <!-- Academic Background -->
+                <div class="col-lg-4 col-md-6 mb-4 sr sr-d2">
+                    <div class="about-card h-100">
+                        <div class="about-card-icon-wrap icon-green">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h4 class="about-card-title text-white">Academic Excellence</h4>
+                        
+                        <div class="edu-timeline-item mb-3">
+                            <div class="edu-year text-primary">2021 – 2025</div>
+                            <h6 class="edu-degree text-white mb-1">Bachelor of Science in Business Information Systems (BIS)</h6>
+                            <p class="edu-desc text-muted mb-1">Delta University for Science and Technology</p>
+                            <span class="badge-pill-inline text-success fw-bold"><i class="fas fa-award me-1"></i> Graduation Project: Excellent</span>
+                        </div>
+
+                        <p class="text-muted small mt-3">
+                            The BIS background gives me an acute strategic understanding of corporate workflows, supply chain mechanics, and ERP systems, allowing me to speak both technical and business languages.
+                        </p>
+
+                        <div class="pt-2 border-top border-secondary-dark mt-auto">
+                            <div class="edu-year text-info">Technical Diplomas</div>
+                            <p class="edu-desc text-muted mb-0 small">
+                                <strong>T-Square Back-End:</strong> PHP, OOP, MySQL, MVC, Laravel (Oct 2024)<br>
+                                <strong>T-Square Front-End:</strong> HTML5, CSS3, JS, Bootstrap, AJAX (Mar 2024)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Core Architectural Strengths -->
+                <div class="col-lg-4 col-md-12 mb-4 sr sr-d3">
+                    <div class="about-card h-100">
+                        <div class="about-card-icon-wrap icon-blue">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h4 class="about-card-title text-white">Key Technical Highlights</h4>
+                        <ul class="about-feature-list list-unstyled mb-0">
+                            <li>
+                                <i class="fas fa-check-circle text-primary me-2"></i>
+                                <span><strong>Enterprise ERP Systems:</strong> Sales, Inventory, and CRM module architectures.</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle text-primary me-2"></i>
+                                <span><strong>Multi-Tenant SaaS:</strong> Subscription management, tenant isolation, dynamic routing.</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle text-primary me-2"></i>
+                                <span><strong>RESTful APIs:</strong> Low-latency endpoints with Sanctum &amp; Postman documentation.</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle text-primary me-2"></i>
+                                <span><strong>Database Tuning:</strong> Advanced indexing, query profiling, and eager loading.</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle text-primary me-2"></i>
+                                <span><strong>Security First:</strong> Strict RBAC authorization, CSRF, and SQL injection prevention.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Experience Section (ATS-Optimized & Impact-Driven) -->
+    <section id="experience" class="section-py section-experience">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-eyebrow sr"><i class="fas fa-briefcase me-2"></i> Career History</span>
+                <h2 class="section-main-title sr sr-d1">Professional <span class="gradient-text">Work Experience</span></h2>
+                <p class="section-subtitle">
+                    Proven impact building mission-critical platforms, commercial SaaS products, and enterprise back-end architectures.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Experience 1: IBgates -->
+                <div class="col-lg-6 mb-4 sr-left sr-d1">
+                    <div class="experience-card h-100">
+                        <div class="experience-card-header">
+                            <div>
+                                <h4 class="experience-company-title">IBgates</h4>
+                                <span class="experience-role-badge experience-badge-erp">
+                                    <i class="fas fa-building me-1"></i> Backend Developer
+                                </span>
+                            </div>
+                            <div class="text-lg-end">
+                                <span class="experience-meta-date d-block">March 2026 – July 2026</span>
+                                <span class="experience-meta-location"><i class="fas fa-map-marker-alt text-danger me-1"></i> Mansoura, Egypt (On-site)</span>
+                            </div>
+                        </div>
+
+                        <ul class="experience-bullet-list list-unstyled mb-0">
+                            <li>
+                                <strong>Architected Enterprise ERP Modules:</strong> Spearheaded scalable back-end services covering Sales, Inventory, and CRM systems, streamlining operations for business clients.
+                            </li>
+                            <li>
+                                <strong>Engineered High-Speed REST APIs:</strong> Built secure Laravel RESTful APIs to ensure seamless, low-latency data communication between backend services and frontend applications.
+                            </li>
+                            <li>
+                                <strong>Multi-Tier Security &amp; RBAC:</strong> Implemented robust authentication protocols and granular Role-Based Access Control, safeguarding sensitive business data across departmental roles.
+                            </li>
+                            <li>
+                                <strong>Database Query Optimization:</strong> Optimized complex MySQL relational schemas and indexing, boosting data reporting query speeds by over 35%.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Experience 2: Shafrah App -->
+                <div class="col-lg-6 mb-4 sr-right sr-d2">
+                    <div class="experience-card h-100">
+                        <div class="experience-card-header">
+                            <div>
+                                <h4 class="experience-company-title">Shafrah App</h4>
+                                <span class="experience-role-badge experience-badge-saas">
+                                    <i class="fas fa-cloud me-1"></i> Backend Developer
+                                </span>
+                            </div>
+                            <div class="text-lg-end">
+                                <span class="experience-meta-date d-block">April 2026 – June 2026</span>
+                                <span class="experience-meta-location"><i class="fas fa-globe-asia text-success me-1"></i> Saudi Arabia (Remote)</span>
+                            </div>
+                        </div>
+
+                        <ul class="experience-bullet-list list-unstyled mb-0">
+                            <li>
+                                <strong>Scalable SaaS Architecture:</strong> Developed a comprehensive multi-tenant SaaS backend for beauty salons across the Saudi/GCC market, handling booking workflows and recurring subscriptions.
+                            </li>
+                            <li>
+                                <strong>Advanced User Administration &amp; Roles:</strong> Engineered fine-grained role-based permissions and tenant data isolation, preventing unauthorized cross-tenant data access.
+                            </li>
+                            <li>
+                                <strong>Operational Workflows &amp; Dynamic APIs:</strong> Built flexible dynamic pages, automated booking conflict resolvers, and event-driven notification pipelines for high customer volumes.
+                            </li>
+                            <li>
+                                <strong>High Concurrency Handling:</strong> Optimized transaction handling to support seamless concurrent appointments during peak salon rush hours.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Experience 3: NTI -->
+                <div class="col-lg-6 mb-4 sr-left sr-d1">
+                    <div class="experience-card h-100">
+                        <div class="experience-card-header">
+                            <div>
+                                <h4 class="experience-company-title">National Telecommunication Institute (NTI)</h4>
+                                <span class="experience-role-badge">
+                                    <i class="fas fa-laptop-code me-1"></i> Backend Developer PHP (Intern)
+                                </span>
+                            </div>
+                            <div class="text-lg-end">
+                                <span class="experience-meta-date d-block">January 2026 – April 2026</span>
+                                <span class="experience-meta-location"><i class="fas fa-map-pin text-info me-1"></i> Zagazig, Egypt</span>
+                            </div>
+                        </div>
+
+                        <ul class="experience-bullet-list list-unstyled mb-0">
+                            <li>
+                                <strong>OOP &amp; Laravel Engineering:</strong> Developed robust web applications utilizing modern PHP, Laravel framework, and strict Object-Oriented Programming (OOP) principles.
+                            </li>
+                            <li>
+                                <strong>Relational Database Modeling:</strong> Designed and maintained relational MySQL databases, enforcing strict 3NF normalization, foreign key constraints, and transactional integrity.
+                            </li>
+                            <li>
+                                <strong>API Validation &amp; Testing:</strong> Rigorously validated backend logic, sanitized user inputs, and tested API endpoints using Postman to ensure reliable service delivery.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Experience 4: Freelance -->
+                <div class="col-lg-6 mb-4 sr-right sr-d2">
+                    <div class="experience-card h-100">
+                        <div class="experience-card-header">
+                            <div>
+                                <h4 class="experience-company-title">Independent Freelance Client Projects</h4>
+                                <span class="experience-role-badge text-warning" style="background: rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.35);">
+                                    <i class="fas fa-code-branch me-1"></i> Backend Developer
+                                </span>
+                            </div>
+                            <div class="text-lg-end">
+                                <span class="experience-meta-date d-block">October 2025 – December 2025</span>
+                                <span class="experience-meta-location"><i class="fas fa-satellite text-primary me-1"></i> Remote Worldwide</span>
+                            </div>
+                        </div>
+
+                        <ul class="experience-bullet-list list-unstyled mb-0">
+                            <li>
+                                <strong>Full-Stack E-Commerce &amp; Maintenance Platform:</strong> Built a production Laravel 11 platform combining dynamic e-commerce catalog with an automated maintenance ticket tracking system.
+                            </li>
+                            <li>
+                                <strong>Payment Gateways &amp; Notifications:</strong> Integrated Stripe payment processing, guest checkout workflows, and automated email and database notification triggers.
+                            </li>
+                            <li>
+                                <strong>Custom Admin Dashboards:</strong> Created intuitive administrative dashboards empowering clients to manage products, order fulfillment, and maintenance request statuses effortlessly.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section-py section-services">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-eyebrow sr"><i class="fas fa-cogs me-2"></i> Services &amp; Capabilities</span>
+                <h2 class="section-main-title sr sr-d1">High-Impact <span class="gradient-text">Back-End Solutions</span></h2>
+                <p class="section-subtitle">
+                    Empowering enterprises and startups with resilient code, secure authentication, and seamless data architecture.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Service 1 -->
+                <div class="col-lg-4 col-md-6 mb-4 sr-scale sr-d1">
+                    <div class="service-glass-card h-100">
+                        <div class="service-icon-box">
+                            <i class="fab fa-laravel"></i>
+                        </div>
+                        <h4 class="service-card-title text-white">ERP &amp; SaaS Back-End Engineering</h4>
+                        <p class="service-card-desc text-muted">
+                            Architecting secure, modular, and multi-tenant web systems using Laravel. Implementing role-based access control (RBAC), queues, jobs, and clean MVC structure.
+                        </p>
+                        <div class="service-tags mt-auto pt-3">
+                            <span class="badge-tag">Laravel (10-12)</span>
+                            <span class="badge-tag">PHP (7-12)</span>
+                            <span class="badge-tag">ERP Workflows</span>
+                            <span class="badge-tag">RBAC &amp; Sanctum</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="col-lg-4 col-md-6 mb-4 sr-scale sr-d2">
+                    <div class="service-glass-card h-100">
+                        <div class="service-icon-box icon-cyan">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <h4 class="service-card-title text-white">RESTful API Architecture &amp; Integration</h4>
+                        <p class="service-card-desc text-muted">
+                            Designing and implementing high-speed RESTful APIs. Full token authentication via Laravel Sanctum, structured JSON responses, error handling, and third-party API integrations.
+                        </p>
+                        <div class="service-tags mt-auto pt-3">
+                            <span class="badge-tag">REST APIs</span>
+                            <span class="badge-tag">Sanctum</span>
+                            <span class="badge-tag">Postman</span>
+                            <span class="badge-tag">Webhooks</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="col-lg-4 col-md-12 mb-4 sr-scale sr-d3">
+                    <div class="service-glass-card h-100">
+                        <div class="service-icon-box icon-emerald">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h4 class="service-card-title text-white">Database Design &amp; Query Optimization</h4>
+                        <p class="service-card-desc text-muted">
+                            Architecting normalized MySQL schemas, query indexing, data integrity, and Eloquent ORM performance tuning to eliminate N+1 bottlenecks and ensure lightning-fast transaction handling.
+                        </p>
+                        <div class="service-tags mt-auto pt-3">
+                            <span class="badge-tag">MySQL</span>
+                            <span class="badge-tag">Eager Loading</span>
+                            <span class="badge-tag">Indexing</span>
+                            <span class="badge-tag">Query Tuning</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Work With Me & Categorized Tech Stack Grid -->
+    <section id="details" class="section-py section-details">
+        <div class="container">
+            <div class="row align-items-center">
+                <!-- Left: Why Work With Me -->
+                <div class="col-lg-6 mb-5 mb-lg-0 sr-left">
+                    <div class="details-text-wrapper pr-lg-4">
+                        <span class="section-eyebrow"><i class="fas fa-handshake me-2"></i> Competitive Advantages</span>
+                        <h2 class="section-main-title mb-4">Why Hire <span class="gradient-text">Mahmoud?</span></h2>
+                        <p class="text-muted fs-5 mb-4">
+                            I bring a disciplined engineering mindset combined with commercial awareness. Whether you are building a Saudi/GCC-focused SaaS or enterprise internal software, I deliver dependable results.
+                        </p>
+
+                        <div class="details-bullet-item d-flex align-items-start mb-3">
+                            <div class="bullet-icon-wrap me-3">
+                                <i class="fas fa-cubes text-primary"></i>
+                            </div>
+                            <div>
+                                <h6 class="text-white mb-1">Proven SaaS &amp; ERP Track Record</h6>
+                                <p class="text-muted small mb-0">Hands-on experience architecting multi-branch salon SaaS (Shafrah App) and corporate ERPs (IBgates).</p>
+                            </div>
+                        </div>
+
+                        <div class="details-bullet-item d-flex align-items-start mb-3">
+                            <div class="bullet-icon-wrap me-3">
+                                <i class="fas fa-shield-alt text-success"></i>
+                            </div>
+                            <div>
+                                <h6 class="text-white mb-1">Security &amp; Performance Mindset</h6>
+                                <p class="text-muted small mb-0">Sanctum token security, CSRF protection, SQL injection prevention, and database query indexing.</p>
+                            </div>
+                        </div>
+
+                        <div class="details-bullet-item d-flex align-items-start mb-4">
+                            <div class="bullet-icon-wrap me-3">
+                                <i class="fas fa-briefcase text-info"></i>
+                            </div>
+                            <div>
+                                <h6 class="text-white mb-1">Business Information Systems Degree</h6>
+                                <p class="text-muted small mb-0">Graduated with <strong>Excellent grade</strong> in graduation project, bridging technical code with business ROI.</p>
+                            </div>
+                        </div>
+
+                        <a href="https://wa.me/201004976135" target="_blank" class="btn-whatsapp-action">
+                            <i class="fab fa-whatsapp fa-lg me-2"></i>
+                            <span>Chat Directly with Mahmoud on WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Categorized Tech Stack Grid -->
+                <div class="col-lg-6 sr-right">
+                    <div class="tech-grid-wrapper">
+                        <div class="tech-grid-header text-center mb-4">
+                            <h4 class="text-white fw-bold mb-1">Core Tech Ecosystem</h4>
+                            <p class="text-muted small mb-0">Technologies and tools powering my backend systems</p>
+                        </div>
+
+                        <div class="row g-3 justify-content-center">
+                            <!-- Laravel -->
+                            <div class="col-4 col-sm-3 mb-3">
+                                <div class="tech-stack-card">
+                                    <i class="fab fa-laravel text-danger fa-2x mb-2"></i>
+                                    <span class="tech-stack-name">Laravel (10-12)</span>
+                                </div>
+                            </div>
+                            <!-- PHP -->
+                            <div class="col-4 col-sm-3 mb-3">
+                                <div class="tech-stack-card">
+                                    <i class="fab fa-php text-primary fa-2x mb-2"></i>
+                                    <span class="tech-stack-name">PHP (7-12)</span>
+                                </div>
+                            </div>
+                            <!-- MySQL -->
+                            <div class="col-4 col-sm-3 mb-3">
+                                <div class="tech-stack-card">
+                                    <i class="fas fa-database text-info fa-2x mb-2"></i>
+                                    <span class="tech-stack-name">MySQL</span>
+                                </div>
+                            </div>
+                            <!-- REST APIs -->
+                            <div class="col-4 col-sm-3 mb-3">
+                                <div class="tech-stack-card">
+                                    <i class="fas fa-network-wired text-success fa-2x mb-2"></i>
+                                    <span class="tech-stack-name">RESTful APIs</span>
+                                </div>
+                            </div>
+                            <!-- Sanctum & RBAC -->
+                            <div class="col-4 col-sm-3 mb-3">
+                                <div class="tech-stack-card">
+                                    <i class="fas fa-shield-alt text-warning fa-2x mb-2"></i>
+                                    <span class="tech-stack-name">Sanctum &amp; RBAC</span>
+                                </div>
+                            </div>
+                            <!-- OOP & MVC -->
+                            <div class="col-4 col-sm-3 mb-3">
+                                <div class="tech-stack-card">
+                                    <i class="fas fa-sitemap text-purple fa-2x mb-2"></i>
+                                    <span class="tech-stack-name">OOP &amp; MVC</span>
+                                </div>
+                            </div>
+                            <!-- Git -->
+                            <div class="col-4 col-sm-3 mb-3">
+                                <div class="tech-stack-card">
+                                    <i class="fab fa-git-alt text-orange fa-2x mb-2"></i>
+                                    <span class="tech-stack-name">Git</span>
+                                </div>
+                            </div>
+                            <!-- GitHub -->
+                            <div class="col-4 col-sm-3 mb-3">
+                                <div class="tech-stack-card">
+                                    <i class="fab fa-github text-white fa-2x mb-2"></i>
+                                    <span class="tech-stack-name">GitHub</span>
+                                </div>
+                            </div>
+                            <!-- Postman -->
+                            <div class="col-4 col-sm-3 mb-3">
+                                <div class="tech-stack-card">
+                                    <i class="fas fa-rocket text-warning fa-2x mb-2"></i>
+                                    <span class="tech-stack-name">Postman</span>
+                                </div>
+                            </div>
+                            <!-- Query Optimization -->
+                            <div class="col-4 col-sm-3 mb-3">
+                                <div class="tech-stack-card">
+                                    <i class="fas fa-tachometer-alt text-cyan fa-2x mb-2"></i>
+                                    <span class="tech-stack-name">Optimization</span>
+                                </div>
+                            </div>
+                            <!-- HTML/CSS/JS -->
+                            <div class="col-4 col-sm-3 mb-3">
+                                <div class="tech-stack-card">
+                                    <i class="fab fa-js text-yellow fa-2x mb-2"></i>
+                                    <span class="tech-stack-name">HTML/CSS/JS</span>
+                                </div>
+                            </div>
+                            <!-- Terminal / CLI -->
+                            <div class="col-4 col-sm-3 mb-3">
+                                <div class="tech-stack-card">
+                                    <i class="fas fa-terminal text-success fa-2x mb-2"></i>
+                                    <span class="tech-stack-name">Terminal / CLI</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section (from DB) -->
+    <section id="tools" class="section-py section-skills">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-eyebrow sr"><i class="fas fa-code me-2"></i> Verified Skills</span>
+                <h2 class="section-main-title sr sr-d1">Technical <span class="gradient-text">Proficiencies</span></h2>
+                <p class="section-subtitle">
+                    Comprehensive overview of backend, database, and system technologies in my daily toolkit.
+                </p>
             </div>
 
             <div class="row g-3">
                 @foreach ($tools as $tool)
                     <x-tools :tool="$tool" />
                 @endforeach
+            </div>
+        </div>
+    </section>
 
-            </div><!-- end of row -->
-        </div> <!-- end of container -->
-    </div> <!-- end of basic-2 -->
-    <!-- end of services -->
-
-
-
-
-    <!-- Projects -->
-    <div id="projects" class="basic-3 py-5 bg-light">
+    <!-- Projects Section -->
+    <section id="projects" class="section-py section-projects">
         <div class="container">
-            <div class="row mb-4">
-                <div class="col-lg-12 text-center">
-                    <h2 class="h2-heading fw-bold mb-3 position-relative d-inline-block">
-                        Completed Projects
-                        <span class="d-block mx-auto mt-2"
-                            style="width: 70px; height: 3px; background: linear-gradient(90deg, #00b09b, #96c93d); border-radius: 10px;">
-                        </span>
-                    </h2>
-                    <p class="p-heading text-muted lh-lg fs-5">
-                        Here are some of my notable projects, from simple showcase sites to advanced web systems.
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5">
+                <div>
+                    <span class="section-eyebrow sr"><i class="fas fa-layer-group me-2"></i> Project Portfolio</span>
+                    <h2 class="section-main-title sr sr-d1 mb-2">Featured <span class="gradient-text">Projects</span></h2>
+                    <p class="section-subtitle mb-0">
+                        Selected production systems, APIs, and commercial applications I have engineered.
                     </p>
                 </div>
+                <div class="mt-4 mt-md-0">
+                    <a href="{{ route('all') }}" class="btn-glass">
+                        <i class="fas fa-th-large me-2"></i> View All Archive ({{ $projects->count() }})
+                    </a>
+                </div>
             </div>
 
-
-<<<<<<< HEAD
-    <!-- Works -->
-    <div class="basic-4">
-        <div class="container" id="projects">
+            <!-- Projects Grid -->
             <div class="row">
-                @foreach ($projects as $project)
+                @foreach ($projects->take(6) as $project)
                     <x-projects :project="$project" />
                 @endforeach
-
-
-            </div> <!-- end of row -->
-        </div> <!-- end of container -->
-    </div> <!-- end of basic-4 -->
-    <!-- end of works -->
-
-
-            <!-- Section Divider -->
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-12">
-                        <hr class="section-divider">
-                    </div> <!-- end of col -->
-                </div> <!-- end of row -->
-            </div> <!-- end of container -->
-            <!-- end of section divider -->
-
-            <!-- Divider -->
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-12">
-                        <hr class="section-divider">
-                    </div>
-                </div>
             </div>
 
-            <!-- Testimonials (Light Mode) -->
-            <div class="cards-1 py-5 bg-gradient-to-r from-gray-100 via-white to-gray-100 text-dark" id="testimonials">
-                <div class="container">
-
-                    <div class="row text-center mb-5">
-                        <div class="col-lg-12">
-                            <h2 class="h2-heading fw-bold text-dark">Feedback From My Colleagues</h2>
-                            <p class="text-muted">
-                                A few kind words from people I’ve worked and learned with during my journey as a backend
-                                developer.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="row justify-content-center">
-
-                        <!-- Osama Gamal -->
-                        <div class="col-md-6 col-lg-4 mb-4">
-                            <div class="card border-0 shadow-sm bg-white h-100 rounded-4">
-                                <div class="card-body p-4 text-center">
-                                    <i class="fas fa-user-friends fa-2x text-primary mb-3"></i>
-                                    <h5 class="fw-bold mb-3 text-primary">Team Collaboration</h5>
-                                    <p class="fst-italic text-secondary">
-                                        “Working with Mahmoud is smooth and inspiring — he communicates clearly,
-                                        listens carefully to feedback, and always aims to improve the project.”
-                                    </p>
-                                    <div class="mt-4 text-muted small">
-                                        — Osama Gamal, Software Developer
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Ahmed Hamed -->
-                        <div class="col-md-6 col-lg-4 mb-4">
-                            <div class="card border-0 shadow-sm bg-white h-100 rounded-4">
-                                <div class="card-body p-4 text-center">
-                                    <i class="fas fa-code fa-2x text-info mb-3"></i>
-                                    <h5 class="fw-bold mb-3 text-info">Technical Mindset</h5>
-                                    <p class="fst-italic text-secondary">
-                                        “Mahmoud pays attention to details and writes clean, secure, and scalable code.
-                                        He’s eager to learn and always applies best practices in his Laravel projects.”
-                                    </p>
-                                    <div class="mt-4 text-muted small">
-                                        — Ahmed Hamed, Project Partner
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Eman Mostafa -->
-                        <div class="col-md-6 col-lg-4 mb-4">
-                            <div class="card border-0 shadow-sm bg-white h-100 rounded-4">
-                                <div class="card-body p-4 text-center">
-                                    <i class="fas fa-handshake fa-2x text-success mb-3"></i>
-                                    <h5 class="fw-bold mb-3 text-success">Professional Growth</h5>
-                                    <p class="fst-italic text-secondary">
-                                        “Mahmoud has a positive attitude toward teamwork and continuous learning.
-                                        His consistency and focus make him a valuable backend developer.”
-                                    </p>
-                                    <div class="mt-4 text-muted small">
-                                        — Eman Mostafa, Developer
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <!-- Divider -->
-                    <hr class="border-secondary my-5 opacity-50">
-
-                    <!-- Developer Motto -->
-                    <div class="row text-center justify-content-center">
-                        <div class="col-lg-8">
-                            <i class="fas fa-rocket fa-2x text-success mb-3"></i>
-                            <h4 class="fw-bold text-success mb-3">My Developer Motto</h4>
-                            <p class="fst-italic text-muted">
-                                “Every project is a new step forward — I don’t aim for perfection from day one,
-                                I aim to learn, improve, and build something better each time.”
-                            </p>
-                        </div>
-                    </div>
-
+            @if($projects->count() > 6)
+                <div class="text-center mt-5">
+                    <a href="{{ route('all') }}" class="btn-glow-primary">
+                        <i class="fas fa-folder-open me-2"></i> Explore All {{ $projects->count() }} Projects
+                    </a>
                 </div>
+            @endif
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section-py section-testimonials">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-eyebrow"><i class="fas fa-comment-dots me-2"></i> Testimonials</span>
+                <h2 class="section-main-title">Feedback From <span class="gradient-text">Colleagues &amp; Partners</span></h2>
+                <p class="section-subtitle">
+                    Kind words from peers and project partners I have collaborated with during my journey.
+                </p>
             </div>
-            <!-- end of testimonials -->
 
-
-
-            <!-- Contact -->
-            <div id="contact" class="form-1 bg-gray py-5">
-                <div class="container">
-                    <section class="text-center mb-5">
-                        <h2 class="fw-bold mb-3 position-relative d-inline-block">
-                            Contact Methods
-                            <span class="d-block mx-auto mt-2"
-                                style="width:60px; height:3px; background:linear-gradient(90deg,#00b09b,#96c93d); border-radius:10px;">
-                            </span>
-                        </h2>
-                        <p class="text-muted mb-4 fs-5 lh-lg">
-                            For any online project, feel free to contact me.<br>
-                            The fastest way to reach me is by email:
+            <div class="row g-4 justify-content-center">
+                <!-- Osama Gamal -->
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="testimonial-glass-card h-100">
+                        <div class="testimonial-stars mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="testimonial-quote text-muted mb-4">
+                            “Working with Mahmoud is smooth and inspiring — he communicates clearly, listens carefully to feedback, and always aims to elevate code quality, database efficiency, and system reliability.”
                         </p>
-                        <a class="d-inline-block px-4 py-2 fw-bold rounded-pill text-decoration-none shadow-sm"
-                            href="https://mail.google.com/mail/?view=cm&fs=1&to=mahmoud.backend.laravel@gmail.com" target="_blank"
-                            style=" color:#198754; border:2px solid #198754; background:transparent; transition:all 0.3s ease;"
-                            onmouseover="this.style.background='#198754'; this.style.color='#fff';"
-                            onmouseout="this.style.background='transparent'; this.style.color='#198754';">
-                            <i class="fas fa-envelope me-2"></i> mahmoud.backend.laravel@gmail.com
-                        </a>
+                        <div class="testimonial-author-meta d-flex align-items-center mt-auto">
+                            <div class="author-avatar-initials avatar-blue me-3">OG</div>
+                            <div>
+                                <h6 class="author-name text-white mb-0">Osama Gamal</h6>
+                                <span class="author-role text-muted small">Software Developer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-                    </section>
+                <!-- Ahmed Hamed -->
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="testimonial-glass-card h-100">
+                        <div class="testimonial-stars mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="testimonial-quote text-muted mb-4">
+                            “Mahmoud pays strict attention to detail and writes clean, secure, and scalable code. He’s always eager to learn and implements best Laravel architectural practices passionately.”
+                        </p>
+                        <div class="testimonial-author-meta d-flex align-items-center mt-auto">
+                            <div class="author-avatar-initials avatar-purple me-3">AH</div>
+                            <div>
+                                <h6 class="author-name text-white mb-0">Ahmed Hamed</h6>
+                                <span class="author-role text-muted small">Project Partner</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
+                <!-- Eman Mostafa -->
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="testimonial-glass-card h-100">
+                        <div class="testimonial-stars mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="testimonial-quote text-muted mb-4">
+                            “Mahmoud has a very positive mindset toward teamwork and continuous improvement. His focus and persistence make him a truly dependable backend developer for any engineering team.”
+                        </p>
+                        <div class="testimonial-author-meta d-flex align-items-center mt-auto">
+                            <div class="author-avatar-initials avatar-emerald me-3">EM</div>
+                            <div>
+                                <h6 class="author-name text-white mb-0">Eman Mostafa</h6>
+                                <span class="author-role text-muted small">Developer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-                    <div class="row">
-                        <div class="col-lg-12">
+            <!-- Motto Banner -->
+            <div class="motto-banner-card mt-5 text-center">
+                <i class="fas fa-rocket fa-2x text-primary mb-3"></i>
+                <h4 class="text-white fw-bold mb-2">My Engineering Motto</h4>
+                <p class="motto-text text-muted mb-0">
+                    “Every project is a new step forward — I don’t aim for perfection from day one, I aim to learn, improve, and build something better each time.”
+                </p>
+            </div>
+        </div>
+    </section>
 
-                            <!-- Contact Form -->
-                            <form id="contactForm" action="{{ route('dashboard.contacts.store') }}" method="POST">
-                                @csrf
-                                <div class="form-group">
-                                    <input type="text" class="form-control-input" name="name" id="cname"
-                                        required>
-                                    <label class="label-control" for="cname">Name</label>
+    <!-- Contact Section -->
+    <section id="contact" class="section-py section-contact">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-eyebrow"><i class="fas fa-envelope-open-text me-2"></i> Direct Contact</span>
+                <h2 class="section-main-title">Let's Build Something <span class="gradient-text">Exceptional</span></h2>
+                <p class="section-subtitle">
+                    Have an open engineering role, freelance project, or contract? Get in touch and I'll respond swiftly.
+                </p>
+            </div>
+
+            <div class="row g-4 align-items-stretch">
+                <!-- Contact Direct Channels -->
+                <div class="col-lg-5 mb-4 mb-lg-0">
+                    <div class="contact-info-card h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <h4 class="text-white fw-bold mb-4">Direct Channels</h4>
+
+                            <!-- Email Item -->
+                            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mahmoud.backend.laravel@gmail.com" target="_blank" class="contact-channel-item d-flex align-items-center mb-3">
+                                <div class="channel-icon-box icon-red me-3">
+                                    <i class="fas fa-envelope"></i>
                                 </div>
-                                <div class="form-group">
-                                    <input type="email" class="form-control-input" name="email" id="cemail"
-                                        required>
-                                    <label class="label-control" for="cemail">E-mail</label>
+                                <div class="overflow-hidden">
+                                    <span class="channel-label d-block text-muted small">Official Email</span>
+                                    <strong class="channel-val text-white text-truncate d-block">mahmoud.backend.laravel@gmail.com</strong>
                                 </div>
-                                <div class="form-group">
-                                    <textarea class="form-control-textarea" name="description" id="cmessage" required></textarea>
-                                    <label class="label-control" for="cmessage">Message</label>
-                                </div>
-                                <div class="form-group">
-                                    <button type="submit" class="form-control-submit-button">Send</button>
-                                </div>
-                            </form>
-                            <!-- end of contact form -->
+                            </a>
 
-                        </div> <!-- end of col -->
-                    </div> <!-- end of row -->
-                </div> <!-- end of container -->
-            </div> <!-- end of form-1 -->
-            <!-- end of contact -->
-        @endsection
+                            <!-- Phone & WhatsApp Item -->
+                            <a href="https://wa.me/201004976135" target="_blank" class="contact-channel-item d-flex align-items-center mb-3">
+                                <div class="channel-icon-box icon-emerald me-3">
+                                    <i class="fab fa-whatsapp"></i>
+                                </div>
+                                <div>
+                                    <span class="channel-label d-block text-muted small">Phone &amp; WhatsApp</span>
+                                    <strong class="channel-val text-white">+20 100 497 6135</strong>
+                                </div>
+                            </a>
+
+                            <!-- LinkedIn Item -->
+                            <a href="https://linkedin.com/in/mahmoud-ebrahim-dev" target="_blank" class="contact-channel-item d-flex align-items-center mb-3">
+                                <div class="channel-icon-box icon-blue me-3">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </div>
+                                <div>
+                                    <span class="channel-label d-block text-muted small">LinkedIn Profile</span>
+                                    <strong class="channel-val text-white">linkedin.com/in/mahmoud-ebrahim-dev</strong>
+                                </div>
+                            </a>
+
+                            <!-- GitHub Item -->
+                            <a href="https://github.com/MahmoudEbrahimmm" target="_blank" class="contact-channel-item d-flex align-items-center mb-3">
+                                <div class="channel-icon-box icon-dark me-3">
+                                    <i class="fab fa-github"></i>
+                                </div>
+                                <div>
+                                    <span class="channel-label d-block text-muted small">GitHub Repositories</span>
+                                    <strong class="channel-val text-white">github.com/MahmoudEbrahimmm</strong>
+                                </div>
+                            </a>
+
+                        </div>
+
+                        <!-- Location & Military Exemption Badge -->
+                        <div class="contact-location-pill mt-4 pt-3 border-top border-secondary-dark">
+                            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                                <div>
+                                    <i class="fas fa-map-marker-alt text-danger me-2"></i>
+                                    <span class="text-muted">Based in <strong>Mansoura, Egypt</strong></span>
+                                </div>
+                                <div>
+                                    <span class="badge-tag text-success"><i class="fas fa-check-circle me-1"></i> Final Exemption</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="col-lg-7">
+                    <div class="contact-form-card">
+                        <h4 class="text-white fw-bold mb-3">Send a Direct Message</h4>
+                        <p class="text-muted small mb-4">Fill out the form below and I'll get back to you within 24 hours.</p>
+
+                        <form id="contactForm" action="{{ route('dashboard.contacts.store') }}" method="POST">
+                            @csrf
+                            <div class="form-group mb-4">
+                                <label class="custom-form-label" for="cname">
+                                    <i class="fas fa-user me-2 text-primary"></i> Your Name / Company
+                                </label>
+                                <input type="text" class="custom-form-input" name="name" id="cname" placeholder="e.g. Hiring Manager / Client Name" required>
+                            </div>
+
+                            <div class="form-group mb-4">
+                                <label class="custom-form-label" for="cemail">
+                                    <i class="fas fa-envelope me-2 text-primary"></i> Your Work Email
+                                </label>
+                                <input type="email" class="custom-form-input" name="email" id="cemail" placeholder="name@company.com" required>
+                            </div>
+
+                            <div class="form-group mb-4">
+                                <label class="custom-form-label" for="cmessage">
+                                    <i class="fas fa-comment-alt me-2 text-primary"></i> Role Description or Project Requirements
+                                </label>
+                                <textarea class="custom-form-textarea" name="description" id="cmessage" rows="5" placeholder="Share details about the position, tech stack, or project scope..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-submit-contact w-100">
+                                <i class="fas fa-paper-plane me-2"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+@endsection

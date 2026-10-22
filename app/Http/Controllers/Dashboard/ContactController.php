@@ -15,7 +15,7 @@ class ContactController extends Controller
      */
     public function index()
     {
-        $contacts = Contact::all();
+        $contacts = Contact::latest('id')->paginate(15);
         return view('dashboard.contacts.index', compact('contacts'));
     }
 
@@ -84,6 +84,6 @@ public function store(Request $request)
     {
         $contacts = Contact::findOrFail($id);
         $contacts->delete();
-        return redirect()->route('dashboard.contacts.index')->with('success', 'تم حذف الرسالة لنجاح');
+        return redirect()->route('dashboard.contacts.index')->with('success', 'تم حذف الرسالة بنجاح');
     }
 }

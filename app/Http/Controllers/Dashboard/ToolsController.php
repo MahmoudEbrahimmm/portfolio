@@ -13,8 +13,8 @@ class ToolsController extends Controller
      */
     public function index()
     {
-        $tools = Tool::all();
-        return view('dashboard.tools.index',compact('tools'));
+        $tools = Tool::orderBy('id', 'desc')->paginate(10);
+        return view('dashboard.tools.index', compact('tools'));
     }
 
     /**
@@ -22,7 +22,6 @@ class ToolsController extends Controller
      */
     public function create()
     {
-        
         return view('dashboard.tools.create');
     }
 
@@ -32,16 +31,17 @@ class ToolsController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'name'=>'required|string',
+            'name' => 'required|string|max:100',
+        ], [
+            'name.required' => 'حقل اسم المهارة مطلوب.',
         ]);
-        $tool = Tool::create($data);
 
-        return redirect()->route('dashboard.tools.index')->with('success','تم اضاة المهاره بنجاح');
+        Tool::create($data);
+
+        \Illuminate\Support\Facades\Cache::forget('home_tools');
+
+        return redirect()->route('dashboard.tools.index')->with('success', 'تمت إضافة المهارة بنجاح');
     }
-
-    /**
-     * Display the specified resource.
-     */
 
     /**
      * Show the form for editing the specified resource.
@@ -58,13 +58,17 @@ class ToolsController extends Controller
     public function update(Request $request, string $id)
     {
         $data = $request->validate([
-            'name'=>'required|string',
+            'name' => 'required|string|max:100',
+        ], [
+            'name.required' => 'حقل اسم المهارة مطلوب.',
         ]);
 
-        $tools = Tool::findOrFail($id);
-        $tools->update($data);
-        return redirect()->route('dashboard.tools.index')->with('success','تم تحديث المهاره بنجاح');
+        $tool = Tool::findOrFail($id);
+        $tool->update($data);
 
+        \Illuminate\Support\Facades\Cache::forget('home_tools');
+
+        return redirect()->route('dashboard.tools.index')->with('success', 'تم تحديث المهارة بنجاح');
     }
 
     /**
@@ -72,9 +76,11 @@ class ToolsController extends Controller
      */
     public function destroy(string $id)
     {
-        $tools = Tool::findOrFail($id);
-        $tools->delete();
-        return redirect()->route('dashboard.tools.index')->with('success','تم حذف المهاره بنجاح');
+        $tool = Tool::findOrFail($id);
+        $tool->delete();
 
+        \Illuminate\Support\Facades\Cache::forget('home_tools');
+
+        return redirect()->route('dashboard.tools.index')->with('success', 'تم حذف المهارة بنجاح');
     }
 }

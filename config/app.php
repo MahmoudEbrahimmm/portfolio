@@ -123,4 +123,16 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Admin Utility Token
+    |--------------------------------------------------------------------------
+    |
+    | Secret token to protect utility routes like /seeder-admin and /clear-cache.
+    | Set ADMIN_UTILITY_TOKEN in your .env file.
+    |
+    */
+
+    'admin_utility_token' => env('ADMIN_UTILITY_TOKEN'),
+
 ];

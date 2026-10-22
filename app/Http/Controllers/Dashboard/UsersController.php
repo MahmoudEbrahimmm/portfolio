@@ -15,7 +15,7 @@ class UsersController extends Controller
      */
     public function index()
     {
-        $users = User::paginate();
+        $users = User::latest()->paginate(10);
         return view('dashboard.users.index', compact('users'));
     }
 
@@ -24,8 +24,7 @@ class UsersController extends Controller
      */
     public function create()
     {
-        $user = User::all();
-        return view('dashboard.users.create', compact('user'));
+        return view('dashboard.users.create');
     }
 
     /**
@@ -34,25 +33,36 @@ class UsersController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'unique:users'],
-            'phone' => ['nullable', 'string', 'max:20', 'min:10'],
-            'national'  => 'nullable|string|size:14|unique:users,national',
-            'address'   => 'nullable|string|max:255',
-            'role'      => 'required|in:admin,staff,user',
-            'password'  => 'required|string|min:8|confirmed',
+            'name'      => ['required', 'string', 'max:255'],
+            'email'     => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'phone'     => ['required', 'string', 'max:20', 'min:10'],
+            'national'  => ['nullable', 'string', 'size:14', 'unique:users,national'],
+            'address'   => ['nullable', 'string', 'max:255'],
+            'role'      => ['required', 'in:admin,staff,user'],
+            'password'  => ['required', 'string', 'min:8', 'confirmed'],
+        ], [
+            'name.required'     => 'الاسم مطلوب',
+            'email.required'    => 'البريد الإلكتروني مطلوب',
+            'email.unique'      => 'البريد الإلكتروني مسجل بالفعل',
+            'phone.required'    => 'رقم الهاتف مطلوب',
+            'role.required'     => 'يرجى تحديد الدور الوظيفي',
+            'password.required' => 'كلمة المرور مطلوبة',
+            'password.min'      => 'كلمة المرور يجب ألا تقل عن 8 أحرف',
+            'password.confirmed'=> 'تأكيد كلمة المرور غير متطابق',
         ]);
+
         User::create([
             'name'     => $request->name,
             'email'    => $request->email,
-            'user' => $request->phone ?? null,
+            'phone'    => $request->phone,
             'national' => $request->national ?? null,
             'address'  => $request->address ?? null,
             'role'     => $request->role,
             'password' => Hash::make($request->password),
         ]);
+
         return redirect()->route('dashboard.users.index')
-            ->with('success', 'تم اضافة الموظف بنجاح');
+            ->with('success', 'تم إضافة المستخدم بنجاح');
     }
 
     /**

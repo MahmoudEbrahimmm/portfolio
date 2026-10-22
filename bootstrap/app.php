@@ -17,5 +17,10 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        $exceptions->render(function (\Illuminate\Http\Exceptions\PostTooLargeException $e, $request) {
+            return back()
+                ->withInput()
+                ->withErrors(['image' => 'حجم الملف المرفوع كبير جداً ويتجاوز الحد الأقصى المسموح به في السيرفر. يرجى اختيار ملف بحجم أصغر (أقل من 8 ميجابايت).'])
+                ->with('error', 'حجم الملف المرفوع كبير جداً ويتجاوز الحد الأقصى المسموح به في السيرفر. يرجى اختيار صورة أصغر.');
+        });
     })->create();
