@@ -49,13 +49,13 @@
                         <!-- Status Pill -->
                         <div class="hero-status-badge mb-3">
                             <span class="status-pulse-dot"></span>
-                            <span class="status-text">Available for Hire &amp; Contracts • Mansoura, Egypt</span>
+                            <span class="status-text">Available for Hire &amp; Contracts • Cairo, Fifth Settlement, Egypt</span>
                         </div>
 
                         <!-- Main Title -->
                         <h1 class="hero-main-title">
                             Mahmoud Ebrahim <br>
-                            <span class="gradient-text" id="typingText">Backend Laravel Developer</span><span class="typing-cursor">|</span>
+                            <span class="gradient-text" id="typingText">Backend Engineer (PHP / Laravel)</span><span class="typing-cursor">|</span>
                         </h1>
 
                         <style>
@@ -75,7 +75,7 @@
                         <script>
                         (function() {
                             const titles = [
-                                'Backend Laravel Developer',
+                                'Backend Engineer (PHP / Laravel)',
                                 'PHP & Laravel Specialist',
                                 'Full-Stack Web Developer',
                                 'SaaS Platform Builder'
@@ -115,14 +115,14 @@
                         })();
                         </script>
 
-                        <!-- Arabic Sub-tag -->
+                        <!-- Military Status Tag -->
                         <div class="mb-3">
-                            <span class="badge-tag text-success"><i class="fas fa-shield-alt me-1"></i> Final Military Exemption </span>
+                            <span class="badge-tag text-success"><i class="fas fa-shield-alt me-1"></i> Military Service: Permanently Exempt (Final Exemption)</span>
                         </div>
 
                         <!-- Bio Lead (ATS-Optimized Summary) -->
                         <p class="hero-lead-text">
-                            Results-driven Backend Developer specializing in <strong>PHP &amp; Laravel</strong>, with a proven track record of architecting scalable <strong>SaaS platforms</strong> and enterprise <strong>ERP systems</strong>. Adept at engineering secure RESTful APIs, optimizing relational MySQL databases, and implementing multi-tier RBAC access controls using clean MVC architecture.
+                            Results-driven <strong>Backend Engineer (PHP / Laravel)</strong>, with a proven track record of architecting scalable <strong>SaaS platforms</strong> and enterprise <strong>ERP systems</strong>. Adept at engineering secure RESTful APIs, optimizing relational MySQL databases, and implementing multi-tier RBAC access controls using clean MVC architecture.
                         </p>
 
                         <!-- Tech Quick Chips -->
@@ -179,7 +179,7 @@
                             <picture>
                                 <source srcset="{{ asset('front/images/porto.webp') }}" type="image/webp">
                                 <img src="{{ asset('front/images/porto.jpg') }}"
-                                     alt="Mahmoud Ebrahim - Backend Laravel Developer"
+                                     alt="Mahmoud Ebrahim - Backend Engineer (PHP / Laravel)"
                                      class="portrait-img"
                                      width="380"
                                      height="380"
@@ -241,14 +241,15 @@
                         </div>
                         <h4 class="about-card-title text-white">Who I Am</h4>
                         <p class="text-muted">
-                            <strong class="text-white">Mahmoud Ebrahim </strong> — a specialized Back-End Developer with a strong foundation in modern PHP and Laravel ecosystem.
+                            <strong class="text-white">Mahmoud Ebrahim</strong> — a Backend Engineer (PHP / Laravel) with a strong foundation in modern PHP and the Laravel ecosystem.
                         </p>
                         <p class="text-muted">
                             I specialize in building software solutions where business requirements translate directly into clean, testable, and maintainable MVC code.
                         </p>
                         <div class="pt-2 border-top border-secondary-dark mt-auto">
-                            <span class="d-block small text-muted mb-1"><i class="fas fa-map-marker-alt text-danger me-2"></i> Mansoura, Egypt</span>
-                            <span class="d-block small text-muted mb-1"><i class="fas fa-check-double text-success me-2"></i> Military Status: <strong>Final Exemption </strong></span>
+                            <span class="d-block small text-muted mb-1"><i class="fas fa-map-marker-alt text-danger me-2"></i> Cairo, Fifth Settlement, Egypt</span>
+                            <span class="d-block small text-muted mb-1"><i class="fas fa-language text-info me-2"></i> Languages: <strong>Arabic (Native), English (Intermediate)</strong></span>
+                            <span class="d-block small text-muted mb-1"><i class="fas fa-check-double text-success me-2"></i> Military Service: <strong>Permanently Exempt (Final Exemption)</strong></span>
 
                         </div>
                     </div>
@@ -263,9 +264,9 @@
                         <h4 class="about-card-title text-white">Academic Excellence</h4>
                         
                         <div class="edu-timeline-item mb-3">
-                            <div class="edu-year text-primary">2021 – 2025</div>
-                            <h6 class="edu-degree text-white mb-1">Bachelor of Science in Business Information Systems (BIS)</h6>
-                            <p class="edu-desc text-muted mb-1">Delta University for Science and Technology</p>
+                            <div class="edu-year text-primary">2025</div>
+                            <h6 class="edu-degree text-white mb-1">Bachelor of Business Information Systems (BIS)</h6>
+                            <p class="edu-desc text-muted mb-1">Delta University, Egypt</p>
                             <span class="badge-pill-inline text-success fw-bold"><i class="fas fa-award me-1"></i> Graduation Project: Excellent</span>
                         </div>
 
@@ -274,10 +275,9 @@
                         </p>
 
                         <div class="pt-2 border-top border-secondary-dark mt-auto">
-                            <div class="edu-year text-info">Technical Diplomas</div>
+                            <div class="edu-year text-info">Courses &amp; Training</div>
                             <p class="edu-desc text-muted mb-0 small">
-                                <strong>T-Square Back-End:</strong> PHP, OOP, MySQL, MVC, Laravel (Oct 2024)<br>
-                                <strong>T-Square Front-End:</strong> HTML5, CSS3, JS, Bootstrap, AJAX (Mar 2024)
+                                <strong>NTI — Full Stack PHP Developer (2026):</strong> Completed intensive full-stack PHP &amp; Laravel training and built the <strong>ForsaHub</strong> project.
                             </p>
                         </div>
                     </div>
@@ -330,34 +330,31 @@
             </div>
 
             <div class="row g-4">
-                <!-- Experience 1: IBgates -->
+                <!-- Experience 1: Maksab -->
                 <div class="col-lg-6 mb-4 sr-left sr-d1">
                     <div class="experience-card h-100">
                         <div class="experience-card-header">
                             <div>
-                                <h4 class="experience-company-title">IBgates</h4>
-                                <span class="experience-role-badge experience-badge-erp">
-                                    <i class="fas fa-building me-1"></i> Backend Developer
+                                <h4 class="experience-company-title">Maksab</h4>
+                                <span class="experience-role-badge experience-badge-saas">
+                                    <i class="fas fa-laptop-code me-1"></i> Backend / Full Stack Developer
                                 </span>
                             </div>
                             <div class="text-lg-end">
-                                <span class="experience-meta-date d-block">March 2026 – July 2026</span>
-                                <span class="experience-meta-location"><i class="fas fa-map-marker-alt text-danger me-1"></i> Mansoura, Egypt (On-site)</span>
+                                <span class="experience-meta-date d-block">Aug 2026 – Nov 2026</span>
+                                <span class="experience-meta-location"><i class="fas fa-globe text-primary me-1"></i> Remote</span>
                             </div>
                         </div>
 
                         <ul class="experience-bullet-list list-unstyled mb-0">
                             <li>
-                                <strong>Architected Enterprise ERP Modules:</strong> Spearheaded scalable back-end services covering Sales, Inventory, and CRM systems, streamlining operations for business clients.
+                                <strong>Full-Stack &amp; Backend Engineering:</strong> Developed and maintained scalable backend services and full-stack web features using PHP and Laravel with clean MVC architecture.
                             </li>
                             <li>
-                                <strong>Engineered High-Speed REST APIs:</strong> Built secure Laravel RESTful APIs to ensure seamless, low-latency data communication between backend services and frontend applications.
+                                <strong>RESTful APIs &amp; Authentication:</strong> Built secure API endpoints, user authentication flows, and role-based access controls to support core platform workflows.
                             </li>
                             <li>
-                                <strong>Multi-Tier Security &amp; RBAC:</strong> Implemented robust authentication protocols and granular Role-Based Access Control, safeguarding sensitive business data across departmental roles.
-                            </li>
-                            <li>
-                                <strong>Database Query Optimization:</strong> Optimized complex MySQL relational schemas and indexing, boosting data reporting query speeds by over 35%.
+                                <strong>Database Architecture:</strong> Designed relational MySQL schemas and tuned Eloquent queries to maintain data integrity and reliable application performance.
                             </li>
                         </ul>
                     </div>
@@ -374,8 +371,8 @@
                                 </span>
                             </div>
                             <div class="text-lg-end">
-                                <span class="experience-meta-date d-block">April 2026 – June 2026</span>
-                                <span class="experience-meta-location"><i class="fas fa-globe-asia text-success me-1"></i> Saudi Arabia (Remote)</span>
+                                <span class="experience-meta-date d-block">Apr 2026 – Jul 2026</span>
+                                <span class="experience-meta-location"><i class="fas fa-globe-asia text-success me-1"></i> Remote (Saudi Arabia)</span>
                             </div>
                         </div>
 
@@ -396,61 +393,64 @@
                     </div>
                 </div>
 
-                <!-- Experience 3: NTI -->
+                <!-- Experience 3: IBgates -->
                 <div class="col-lg-6 mb-4 sr-left sr-d1">
                     <div class="experience-card h-100">
                         <div class="experience-card-header">
                             <div>
-                                <h4 class="experience-company-title">National Telecommunication Institute (NTI)</h4>
-                                <span class="experience-role-badge">
-                                    <i class="fas fa-laptop-code me-1"></i> Backend Developer PHP (Intern)
+                                <h4 class="experience-company-title">IBgates</h4>
+                                <span class="experience-role-badge experience-badge-erp">
+                                    <i class="fas fa-building me-1"></i> Backend Developer
                                 </span>
                             </div>
                             <div class="text-lg-end">
-                                <span class="experience-meta-date d-block">January 2026 – April 2026</span>
-                                <span class="experience-meta-location"><i class="fas fa-map-pin text-info me-1"></i> Zagazig, Egypt</span>
+                                <span class="experience-meta-date d-block">Jun 2025 – Mar 2026</span>
+                                <span class="experience-meta-location"><i class="fas fa-map-marker-alt text-danger me-1"></i> Full-time, On-site</span>
                             </div>
                         </div>
 
                         <ul class="experience-bullet-list list-unstyled mb-0">
                             <li>
-                                <strong>OOP &amp; Laravel Engineering:</strong> Developed robust web applications utilizing modern PHP, Laravel framework, and strict Object-Oriented Programming (OOP) principles.
+                                <strong>Architected Enterprise ERP Modules:</strong> Spearheaded scalable back-end services covering Sales, Inventory, and CRM systems, streamlining operations for business clients.
                             </li>
                             <li>
-                                <strong>Relational Database Modeling:</strong> Designed and maintained relational MySQL databases, enforcing strict 3NF normalization, foreign key constraints, and transactional integrity.
+                                <strong>Engineered High-Speed REST APIs:</strong> Built secure Laravel RESTful APIs to ensure seamless, low-latency data communication between backend services and frontend applications.
                             </li>
                             <li>
-                                <strong>API Validation &amp; Testing:</strong> Rigorously validated backend logic, sanitized user inputs, and tested API endpoints using Postman to ensure reliable service delivery.
+                                <strong>Multi-Tier Security &amp; RBAC:</strong> Implemented robust authentication protocols and granular Role-Based Access Control, safeguarding sensitive business data across departmental roles.
+                            </li>
+                            <li>
+                                <strong>Database Query Optimization:</strong> Optimized complex MySQL relational schemas and indexing, boosting data reporting query speeds by over 35%.
                             </li>
                         </ul>
                     </div>
                 </div>
 
-                <!-- Experience 4: Freelance -->
+                <!-- Experience 4: Tester -->
                 <div class="col-lg-6 mb-4 sr-right sr-d2">
                     <div class="experience-card h-100">
                         <div class="experience-card-header">
                             <div>
-                                <h4 class="experience-company-title">Independent Freelance Client Projects</h4>
+                                <h4 class="experience-company-title">Tester</h4>
                                 <span class="experience-role-badge text-warning" style="background: rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.35);">
-                                    <i class="fas fa-code-branch me-1"></i> Backend Developer
+                                    <i class="fas fa-code-branch me-1"></i> Full Stack Developer
                                 </span>
                             </div>
                             <div class="text-lg-end">
-                                <span class="experience-meta-date d-block">October 2025 – December 2025</span>
-                                <span class="experience-meta-location"><i class="fas fa-satellite text-primary me-1"></i> Remote Worldwide</span>
+                                <span class="experience-meta-date d-block">Jun 2024 – May 2025</span>
+                                <span class="experience-meta-location"><i class="fas fa-map-marker-alt text-info me-1"></i> Full-time, On-site</span>
                             </div>
                         </div>
 
                         <ul class="experience-bullet-list list-unstyled mb-0">
                             <li>
-                                <strong>Full-Stack E-Commerce &amp; Maintenance Platform:</strong> Built a production Laravel 11 platform combining dynamic e-commerce catalog with an automated maintenance ticket tracking system.
+                                <strong>Full-Stack Web Development:</strong> Built and maintained end-to-end web features combining PHP and Laravel backend logic with responsive frontend interfaces.
                             </li>
                             <li>
-                                <strong>Payment Gateways &amp; Notifications:</strong> Integrated Stripe payment processing, guest checkout workflows, and automated email and database notification triggers.
+                                <strong>Database &amp; API Integration:</strong> Structured MySQL database schemas, CRUD workflows, and RESTful APIs to support daily business operations.
                             </li>
                             <li>
-                                <strong>Custom Admin Dashboards:</strong> Created intuitive administrative dashboards empowering clients to manage products, order fulfillment, and maintenance request statuses effortlessly.
+                                <strong>Admin Dashboards &amp; Validation:</strong> Implemented authentication, input validation, and administrative management panels for streamlined system control.
                             </li>
                         </ul>
                     </div>
@@ -897,10 +897,10 @@
                             <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
                                 <div>
                                     <i class="fas fa-map-marker-alt text-danger me-2"></i>
-                                    <span class="text-muted">Based in <strong>Mansoura, Egypt</strong></span>
+                                    <span class="text-muted">Based in <strong>Cairo, Fifth Settlement, Egypt</strong></span>
                                 </div>
                                 <div>
-                                    <span class="badge-tag text-success"><i class="fas fa-check-circle me-1"></i> Final Exemption</span>
+                                    <span class="badge-tag text-success"><i class="fas fa-check-circle me-1"></i> Permanently Exempt (Final Exemption)</span>
                                 </div>
                             </div>
                         </div>

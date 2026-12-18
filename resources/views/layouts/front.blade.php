@@ -7,27 +7,27 @@
 
     <!-- SEO Meta Tags -->
     <meta name="description"
-        content="Mahmoud Ebrahim - Senior-grade Back-End Laravel Developer specializing in robust PHP architecture, scalable databases, and secure RESTful APIs.">
+        content="Mahmoud Ebrahim - Backend Engineer (PHP / Laravel) specializing in robust PHP architecture, scalable databases, and secure RESTful APIs.">
     <meta name="keywords" content="Mahmoud Ebrahim, Laravel Developer, PHP Developer, Backend Developer, REST API, MySQL, Egypt Web Developer">
     <meta name="author" content="Mahmoud Ebrahim">
 
     <!-- Open Graph -->
     <meta property="og:site_name" content="Mahmoud Ebrahim Portfolio" />
     <meta property="og:site" content="https://mahmoudebrahim.dev" />
-    <meta property="og:title" content="Mahmoud Ebrahim | Back-End Laravel Developer" />
+    <meta property="og:title" content="Mahmoud Ebrahim | Backend Engineer (PHP / Laravel)" />
     <meta property="og:description"
-        content="Passionate Back-End Developer specialized in Laravel, PHP, MySQL, and REST APIs. Explore my portfolio and live projects." />
+        content="Backend Engineer (PHP / Laravel) specialized in Laravel, PHP, MySQL, and REST APIs. Explore my portfolio and live projects." />
     <meta property="og:image" content="{{ asset('front/images/porto.jpg') }}" />
     <meta property="og:url" content="https://mahmoudebrahim.dev" />
     <meta property="og:type" content="website" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Mahmoud Ebrahim | Back-End Laravel Developer">
+    <meta name="twitter:title" content="Mahmoud Ebrahim | Backend Engineer (PHP / Laravel)">
     <meta name="twitter:description" content="Explore my portfolio, featured Laravel systems, and back-end architecture.">
     <meta name="twitter:image" content="{{ asset('front/images/porto.jpg') }}">
 
-    <title>Mahmoud Ebrahim | Back-End Laravel Developer</title>
+    <title>Mahmoud Ebrahim | Backend Engineer (PHP / Laravel)</title>
 
     <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -228,7 +228,7 @@
                         <span class="brand-text">Mahmoud<span class="brand-highlight">.dev</span></span>
                     </a>
                     <p class="footer-desc text-muted mb-3">
-                        Results-driven Backend Developer specializing in PHP &amp; Laravel. Proven track record in architecting scalable SaaS platforms, ERP systems, and secure RESTful APIs.
+                        Results-driven Backend Engineer (PHP / Laravel). Proven track record in architecting scalable SaaS platforms, ERP systems, and secure RESTful APIs.
                     </p>
                     <div class="footer-status-pill">
                         <span class="status-indicator-dot"></span> Available for Freelance &amp; Full-Time Roles
@@ -251,7 +251,7 @@
 
                 <div class="col-lg-4 col-md-6">
                     <h6 class="footer-heading text-white fw-bold mb-3">Connect With Me</h6>
-                    <p class="text-muted small mb-3">Based in Mansoura, Egypt • Open for Remote Worldwide &amp; Relocation.</p>
+                    <p class="text-muted small mb-3">Based in Cairo, Fifth Settlement, Egypt • Open for Remote Worldwide &amp; Relocation.</p>
                     <div class="footer-socials d-flex flex-wrap gap-2">
                         <a href="https://linkedin.com/in/mahmoud-ebrahim-dev" target="_blank" class="footer-social-btn" title="LinkedIn">
                             <i class="fab fa-linkedin-in"></i>
